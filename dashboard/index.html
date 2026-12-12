@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols, peer-calibrated</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>
+    <div><h1>Token Launch Radar</h1><p>Pre-token protocols ranked by peer-calibrated implied value</p></div>
+  </div>
+  <div class="asof" id="asof"></div>
+</header>
+<section class="stats" id="stats" aria-label="Snapshot summary"></section>
+<section class="method" aria-label="How the model works">
+  <h2>How to read this board</h2>
+  <p><strong>Implied value is a claim, not a prediction.</strong> It asks what a token
+  might be worth if the protocol launched into today's market: TVL multiplied by the median
+  market-cap/TVL of live-token peers in its own category (shrunk toward the global median when
+  peers are few), then adjusted for 7-day momentum, listing age, chain breadth, and a 0.45 role
+  factor for risk curators. It does not predict whether or when any token launches. Protocols
+  that already trade are never ranked — they calibrate the model and sit in their own panel below.</p>
+  <p class="formula" id="formula"></p>
+</section>
+<section class="controls" aria-label="Board controls">
+  <label>Search <input id="q" type="search" placeholder="Name, slug or category"></label>
+  <label>Category <select id="cat"></select></label>
+  <label>Chain <select id="chain"></select></label>
+  <label>Sort <select id="sort">
+    <option value="rank">Rank (implied value)</option>
+    <option value="tvl">TVL</option>
+    <option value="growth">7-day growth</option>
+    <option value="signal">Signal score</option>
+    <option value="age">Age, oldest first</option>
+  </select></label>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <span class="count" id="count" role="status"></span>
+</section>
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+        <th class="num">7d</th><th class="num">Peer ×</th><th class="num">Implied value</th><th class="num">Signal</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <button id="more" type="button">Show more rows</button>
+  </section>
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+<section class="live" aria-label="Live token calibration set">
+  <h2>Already trading — the calibration set, not the board</h2>
+  <p>These protocols record a token, so the market already values them. Their
+  market-cap/TVL ratios are what the model above is calibrated from.</p>
+  <div class="livegrid" id="live"></div>
+</section>
+<footer>
+  <p>Snapshot data: DefiLlama protocols, sealed for this bounty. “Records no token” means the
+  snapshot record carries no market cap, CoinGecko id or symbol — it is not proof a token does
+  not exist. Farming can lose money; size positions as experiments, verify contracts yourself,
+  and never pay to claim a reward.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
