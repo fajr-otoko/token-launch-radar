@@ -16,17 +16,28 @@ Implied value is a claim, not a prediction of whether or when a token
 launches:
 
 ```
-implied = TVL × peer multiple × momentum × maturity × breadth × role
+implied = TVL × peer multiple × momentum × maturity × breadth × ownership
 ```
 
 - **Peer multiple** — median market-cap/TVL of live-token protocols in the
-  same category, calibrated from the snapshot itself and shrunk toward the
-  global median when a category has few peers (clamped to 0.02–2.5).
-- **Momentum** — `1 + 0.35 × tanh(change_7d / 25)`; missing data scores 0.97.
-- **Maturity** — grows with listing age, saturating over about 18 months.
+  same category, calibrated from the snapshot itself. Each peer ratio is
+  winsorised to 0.02–3 first, so one thin-float outlier cannot price a
+  category, and the median is shrunk toward the global median by sample
+  size (clamped to 0.03–1.25).
+- **Momentum** — `1 + 0.30 × tanh(change_7d / 20)`; missing data scores 0.98.
+- **Maturity** — grows with how long the protocol has run recording no
+  token, saturating over about 20 months.
 - **Breadth** — a small premium for operating on more chains.
-- **Role** — 0.45 for risk curators, whose TVL is other protocols' vault
-  assets rather than their own franchise.
+- **Ownership** — a graduated discount where TVL is mostly third-party
+  capital under management: risk curators 0.50, onchain capital allocators
+  0.75, yield aggregators 0.80. A future token there claims a service
+  margin on that capital, not the capital itself.
+
+Bear/bull cases price the same row at its peer sample's 25th/75th
+percentile multiple, blended toward a market-typical band when the sample
+is thin, and every row carries an A/B/C confidence grade from peer count
+and record completeness. Farm plans are priced up front per row: capital
+at risk, whole-plan gas, hold length and the reader's time.
 
 The board covers every watchlist protocol plus the strongest early
 (pre-token, below the watchlist floor) protocols the model finds. Protocols
@@ -46,8 +57,10 @@ program reads `/input/snapshot.json` and writes `/output/board.json`,
 `/output/data.js`, `/output/dashboard/`, `/output/screenshots/` and
 `/output/dossier.json`. Open `out/dashboard/index.html` in a browser to use
 the board: search, category and chain filters, sorting, watchlist toggle,
-and a detail view per protocol with the model decomposition, bear/base/bull
-scenarios and the farm plan.
+a detail view per protocol with the model decomposition, bear/base/bull
+scenarios and the priced farm plan, plus a peer-calibration table and the
+live-token set rendered separately. Deep links: `?view=detail`,
+`?view=filtered`, `?view=calibration`, `?slug=<slug>`, `?category=<name>`.
 
 ## Layout
 
