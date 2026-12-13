@@ -9,21 +9,30 @@
 <body>
 <header class="top">
   <div class="brand"><span class="mark" aria-hidden="true"></span>
-    <div><h1>Token Launch Radar</h1><p>Pre-token protocols ranked by peer-calibrated implied value</p></div>
+    <div><h1>Token Launch Radar</h1>
+    <p>Protocols that record no token, ranked by what a token would be worth
+    if it launched into today's peer market — with a priced farm plan per row.</p></div>
   </div>
   <div class="asof" id="asof"></div>
 </header>
+
 <section class="stats" id="stats" aria-label="Snapshot summary"></section>
+
 <section class="method" aria-label="How the model works">
-  <h2>How to read this board</h2>
-  <p><strong>Implied value is a claim, not a prediction.</strong> It asks what a token
-  might be worth if the protocol launched into today's market: TVL multiplied by the median
-  market-cap/TVL of live-token peers in its own category (shrunk toward the global median when
-  peers are few), then adjusted for 7-day momentum, listing age, chain breadth, and a 0.45 role
-  factor for risk curators. It does not predict whether or when any token launches. Protocols
-  that already trade are never ranked — they calibrate the model and sit in their own panel below.</p>
+  <ol class="steps">
+    <li><b>1 · Calibrate</b><span>Median mcap/TVL of live-token peers in each
+      category, winsorised and shrunk to the global median when peers are few.</span></li>
+    <li><b>2 · Adjust</b><span>7-day TVL momentum, age recording no token,
+      chain breadth, and a managed-capital discount for curators/allocators.</span></li>
+    <li><b>3 · Rank</b><span>Implied value = TVL × peer multiple × adjustments.
+      Bear/bull bands come from the peer sample's own spread.</span></li>
+    <li><b>4 · Farm</b><span>Every row carries concrete steps with capital,
+      gas and time priced up front. A claim, never a launch prediction.</span></li>
+  </ol>
   <p class="formula" id="formula"></p>
+  <p class="livestrip" id="livestrip"></p>
 </section>
+
 <section class="controls" aria-label="Board controls">
   <label>Search <input id="q" type="search" placeholder="Name, slug or category"></label>
   <label>Category <select id="cat"></select></label>
@@ -34,16 +43,23 @@
     <option value="growth">7-day growth</option>
     <option value="signal">Signal score</option>
     <option value="age">Age, oldest first</option>
+    <option value="budget">Farm budget, cheapest first</option>
+  </select></label>
+  <label>Min signal <select id="minsignal">
+    <option value="0">Any</option><option value="50">50+</option>
+    <option value="60">60+</option><option value="70">70+</option>
   </select></label>
   <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
   <span class="count" id="count" role="status"></span>
 </section>
+
 <main class="layout">
   <section class="board" aria-label="Ranked board">
     <table>
       <thead><tr>
         <th>#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th>
-        <th class="num">7d</th><th class="num">Peer ×</th><th class="num">Implied value</th><th class="num">Signal</th>
+        <th class="num">7d</th><th class="num">Peer ×</th>
+        <th class="num">Implied value</th><th class="num">Signal</th>
       </tr></thead>
       <tbody id="rows"></tbody>
     </table>
@@ -51,17 +67,44 @@
   </section>
   <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
 </main>
-<section class="live" aria-label="Live token calibration set">
-  <h2>Already trading — the calibration set, not the board</h2>
-  <p>These protocols record a token, so the market already values them. Their
-  market-cap/TVL ratios are what the model above is calibrated from.</p>
-  <div class="livegrid" id="live"></div>
+
+<section class="panels">
+  <div class="panel" aria-label="Peer calibration by category">
+    <h2>Calibration — what the market pays per $1 of TVL</h2>
+    <p>Live-token peers only; pre-token rows never calibrate themselves.
+    Thin categories are shrunk toward the global median and graded C.</p>
+    <table class="cal"><thead><tr><th>Category</th><th class="num">Peers</th>
+      <th class="num">Raw median</th><th class="num">Used ×</th>
+      <th class="num">Bear–bull ×</th><th>Board rows</th></tr></thead>
+      <tbody id="calibration"></tbody></table>
+  </div>
+  <div class="panel" aria-label="Live token calibration set">
+    <h2>Already trading — separated, never ranked</h2>
+    <p>These record a token, so the market already values them. Their
+    mcap/TVL ratios are the evidence the board above is priced from.</p>
+    <div class="livegrid" id="live"></div>
+  </div>
 </section>
+
+<section class="notes" aria-label="Methodology and limits">
+  <div><h2>What implied value means</h2>
+    <p>A claim about today's market, not a forecast: if this protocol's token
+    traded like its live peers, this is the market cap its TVL, growth and age
+    would support. It says nothing about whether or when a token launches.</p></div>
+  <div><h2>Where it can mislead</h2>
+    <p>TVL is not revenue. Curators and allocators manage other people's
+    capital, so their rows are discounted; thin peer samples widen the
+    bear–bull band and drop the confidence grade instead of hiding.</p></div>
+  <div><h2>Reading the farm plans</h2>
+    <p>Capital, gas, weekly cadence and hold length are priced per protocol
+    and chain. Farming can lose money to exploits, depegs and lock-ups;
+    size each plan as an experiment and never pay to claim a reward.</p></div>
+</section>
+
 <footer>
-  <p>Snapshot data: DefiLlama protocols, sealed for this bounty. “Records no token” means the
-  snapshot record carries no market cap, CoinGecko id or symbol — it is not proof a token does
-  not exist. Farming can lose money; size positions as experiments, verify contracts yourself,
-  and never pay to claim a reward.</p>
+  <p>Snapshot data: DefiLlama protocols, sealed for this bounty. “Records no
+  token” means the snapshot record carries no market cap, CoinGecko id or
+  symbol — not proof that no token exists. Verify contracts yourself.</p>
 </footer>
 <script src="../data.js"></script>
 <script src="app.js"></script>
